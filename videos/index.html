@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair" data-police="calligraphique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie vidéo — Atelier</title>
+
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+
+<style>
+:root{
+  --sable:#e8d8b0; --brun:#5b3a1e; --brun-2:#3b2415;
+  --ocre:#b8860b; --ocre-2:#d4a017;
+  --ivoire:#f4ead5; --ivoire-2:#fff7e2; --bord:#a8895b;
+  --ombre:0 6px 18px rgba(59,36,21,.18);
+}
+html[data-theme="clair"]{ --bg:var(--ivoire); --bg2:var(--sable); --fg:var(--brun-2); --accent:var(--ocre); --carte:var(--ivoire-2); }
+html[data-theme="sombre"]{ --bg:#241710; --bg2:#3b2415; --fg:var(--ivoire); --accent:var(--ocre-2); --carte:#3b2415; }
+html[data-police="calligraphique"]{ --font:"Lucida Handwriting","Brush Script MT","Apple Chancery",cursive; }
+html[data-police="serif"]{ --font:Georgia,serif; }
+html[data-police="sans"]{ --font:Verdana,sans-serif; }
+html[data-police="mono"]{ --font:"Courier New",monospace; }
+html[data-police="elegant"]{ --font:Palatino,serif; }
+
+*{box-sizing:border-box}
+body{
+  margin:0; padding:0; font-family:var(--font);
+  background:var(--bg); color:var(--fg);
+  background-image:
+    repeating-linear-gradient(-45deg, transparent 0 60px, rgba(168,137,91,.05) 60px 61px),
+    radial-gradient(circle at 80% 10%, rgba(184,134,11,.10) 0 12%, transparent 13%);
+  min-height:100vh; transition:background .4s, color .4s;
+}
+
+.social-menu{ display:flex; justify-content:center; padding:.5rem; background:var(--bg2); border-bottom:1px solid var(--bord); }
+.social-menu ul{ list-style:none; display:flex; gap:1.2rem; margin:0; padding:0; flex-wrap:wrap; justify-content:center; }
+.social-menu a{ color:var(--fg); text-decoration:none; font-weight:bold; padding:.2rem .6rem; border-radius:.4rem; }
+.social-menu a:hover{ background:var(--accent); color:var(--ivoire); }
+header{ display:flex; justify-content:center; padding:.4rem; background:var(--carte); border-bottom:2px solid var(--bord); }
+
+.barre-outils{
+  display:flex; justify-content:center; align-items:center; gap:.6rem;
+  padding:.6rem; flex-wrap:nowrap;
+  background:linear-gradient(90deg, var(--sable), var(--ivoire-2), var(--sable));
+  border-bottom:1px solid var(--bord);
+  position:sticky; top:0; z-index:50;
+}
+.barre-outils button, .barre-outils select{
+  font-family:var(--font); font-size:1rem; padding:.4rem .9rem;
+  border:1px solid var(--bord); background:var(--carte); color:var(--fg);
+  border-radius:.5rem; cursor:pointer; transition:transform .2s, box-shadow .2s;
+}
+.barre-outils button:hover, .barre-outils select:hover{ transform:translateY(-2px); box-shadow:var(--ombre); }
+.btn-musique{
+  background:linear-gradient(90deg,#e74c3c,#f39c12,#f1c40f,#2ecc71,#3498db,#9b59b6) !important;
+  color:#fff !important; font-weight:bold; border:2px solid var(--brun-2) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+
+.presentation{
+  max-width:1000px; margin:1.2rem auto; padding:1rem 1.4rem;
+  background:var(--carte); border-left:6px solid var(--accent); border-radius:.5rem;
+  box-shadow:var(--ombre);
+}
+.presentation h1{ margin:.2rem 0; color:var(--accent); }
+.presentation p{ margin:.4rem 0 0; line-height:1.5; }
+
+.grille{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem;
+  padding:1rem; max-width:1400px; margin:0 auto;
+}
+.carte{
+  margin:0; background:var(--carte); border:1px solid var(--bord); border-radius:.6rem;
+  overflow:hidden; box-shadow:var(--ombre); cursor:pointer;
+  transition:transform .3s, box-shadow .3s;
+  display:flex; flex-direction:column;
+}
+.carte:hover, .carte:focus{ transform:translateY(-4px) scale(1.02); box-shadow:0 10px 22px rgba(59,36,21,.28); outline:2px solid var(--accent); }
+.carte img{ width:100%; aspect-ratio:16/10; object-fit:cover; background:#000; display:block; }
+.carte figcaption{ padding:.6rem .8rem; display:flex; flex-direction:column; gap:.3rem; background:var(--carte); }
+.carte figcaption strong{
+  word-break:break-all;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:700; font-size:.95rem;
+  color:var(--fg);
+}
+.carte figcaption span{
+  font-family:"Courier New",monospace;
+  font-size:.78rem;
+  color:var(--fg); opacity:.85;
+  letter-spacing:.02em;
+}
+
+/* Lightbox */
+.lb{
+  position:fixed; inset:0; background:rgba(20,12,6,.92); z-index:100;
+  display:none; align-items:center; justify-content:center; padding:2rem;
+  animation:fade .25s ease;
+}
+.lb.actif{ display:flex; }
+@keyframes fade{ from{opacity:0} to{opacity:1} }
+.lb video{ max-width:90vw; max-height:80vh; background:#000; border:3px solid var(--accent); border-radius:.4rem; }
+.lb-fermer{
+  position:absolute; top:1rem; right:1rem; background:var(--accent); color:#fff;
+  border:none; padding:.6rem .9rem; border-radius:50%; font-size:1.4rem;
+  cursor:pointer; font-weight:bold;
+}
+.lb-titre{ position:absolute; bottom:1rem; left:50%; transform:translateX(-50%); color:#fff; background:rgba(0,0,0,.5); padding:.4rem .9rem; border-radius:.4rem; }
+
+footer{ text-align:center; padding:1rem; background:var(--bg2); border-top:1px solid var(--bord); margin-top:2rem; }
+footer a{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+<header></header>
+
+<div class="barre-outils" role="toolbar" aria-label="Outils du site">
+  <button class="btn-musique" id="btn-musique" type="button">♪ Musique</button>
+  <select id="sel-police" aria-label="Choix de la police">
+    <option value="calligraphique">Calligraphique</option>
+    <option value="serif">Sérif</option>
+    <option value="sans">Sans-sérif</option>
+    <option value="mono">Monospace</option>
+    <option value="elegant">Élégante</option>
+  </select>
+  <button id="btn-accueil" type="button" onclick="location.href='../index.html'">Accueil</button>
+  <button id="btn-theme" type="button">Mode sombre</button>
+</div>
+
+<section class="presentation">
+  <h1>Galerie vidéo</h1>
+  <p>Cent séquences animées issues du carnet d'atelier. Cliquez sur une vignette pour l'agrandir, appuyez sur Échap pour fermer. Chaque fiche indique le nom du fichier, ses dimensions, son poids et sa durée.</p>
+</section>
+
+<main class="grille" id="grille">
+    <figure class="carte" data-src="video01.mp4" data-titre="video01.mp4" tabindex="0">
+      <img src="thumbs/video01.jpg" alt="video01.mp4" loading="lazy">
+      <figcaption>
+        <strong>video01.mp4</strong>
+        <span>960×640 · 33.9 Mo · 02:53</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video02.mp4" data-titre="video02.mp4" tabindex="0">
+      <img src="thumbs/video02.jpg" alt="video02.mp4" loading="lazy">
+      <figcaption>
+        <strong>video02.mp4</strong>
+        <span>960×640 · 14.7 Mo · 01:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video03.mp4" data-titre="video03.mp4" tabindex="0">
+      <img src="thumbs/video03.jpg" alt="video03.mp4" loading="lazy">
+      <figcaption>
+        <strong>video03.mp4</strong>
+        <span>960×640 · 18.3 Mo · 01:33</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video04.mp4" data-titre="video04.mp4" tabindex="0">
+      <img src="thumbs/video04.jpg" alt="video04.mp4" loading="lazy">
+      <figcaption>
+        <strong>video04.mp4</strong>
+        <span>960×640 · 8.1 Mo · 00:42</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video05.mp4" data-titre="video05.mp4" tabindex="0">
+      <img src="thumbs/video05.jpg" alt="video05.mp4" loading="lazy">
+      <figcaption>
+        <strong>video05.mp4</strong>
+        <span>960×640 · 3.7 Mo · 00:19</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video06.mp4" data-titre="video06.mp4" tabindex="0">
+      <img src="thumbs/video06.jpg" alt="video06.mp4" loading="lazy">
+      <figcaption>
+        <strong>video06.mp4</strong>
+        <span>960×640 · 15.3 Mo · 01:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video07.mp4" data-titre="video07.mp4" tabindex="0">
+      <img src="thumbs/video07.jpg" alt="video07.mp4" loading="lazy">
+      <figcaption>
+        <strong>video07.mp4</strong>
+        <span>960×640 · 27.3 Mo · 02:22</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video08.mp4" data-titre="video08.mp4" tabindex="0">
+      <img src="thumbs/video08.jpg" alt="video08.mp4" loading="lazy">
+      <figcaption>
+        <strong>video08.mp4</strong>
+        <span>960×640 · 15.3 Mo · 01:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video09.mp4" data-titre="video09.mp4" tabindex="0">
+      <img src="thumbs/video09.jpg" alt="video09.mp4" loading="lazy">
+      <figcaption>
+        <strong>video09.mp4</strong>
+        <span>960×640 · 21.8 Mo · 01:51</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video10.mp4" data-titre="video10.mp4" tabindex="0">
+      <img src="thumbs/video10.jpg" alt="video10.mp4" loading="lazy">
+      <figcaption>
+        <strong>video10.mp4</strong>
+        <span>960×640 · 30.8 Mo · 02:39</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video11.mp4" data-titre="video11.mp4" tabindex="0">
+      <img src="thumbs/video11.jpg" alt="video11.mp4" loading="lazy">
+      <figcaption>
+        <strong>video11.mp4</strong>
+        <span>960×640 · 15.3 Mo · 01:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video12.mp4" data-titre="video12.mp4" tabindex="0">
+      <img src="thumbs/video12.jpg" alt="video12.mp4" loading="lazy">
+      <figcaption>
+        <strong>video12.mp4</strong>
+        <span>960×640 · 13.2 Mo · 01:07</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video13.mp4" data-titre="video13.mp4" tabindex="0">
+      <img src="thumbs/video13.jpg" alt="video13.mp4" loading="lazy">
+      <figcaption>
+        <strong>video13.mp4</strong>
+        <span>960×640 · 24 Mo · 02:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video14.mp4" data-titre="video14.mp4" tabindex="0">
+      <img src="thumbs/video14.jpg" alt="video14.mp4" loading="lazy">
+      <figcaption>
+        <strong>video14.mp4</strong>
+        <span>960×640 · 16 Mo · 01:22</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video15.mp4" data-titre="video15.mp4" tabindex="0">
+      <img src="thumbs/video15.jpg" alt="video15.mp4" loading="lazy">
+      <figcaption>
+        <strong>video15.mp4</strong>
+        <span>960×640 · 12.1 Mo · 01:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video16.mp4" data-titre="video16.mp4" tabindex="0">
+      <img src="thumbs/video16.jpg" alt="video16.mp4" loading="lazy">
+      <figcaption>
+        <strong>video16.mp4</strong>
+        <span>960×640 · 20.6 Mo · 01:46</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video17.mp4" data-titre="video17.mp4" tabindex="0">
+      <img src="thumbs/video17.jpg" alt="video17.mp4" loading="lazy">
+      <figcaption>
+        <strong>video17.mp4</strong>
+        <span>960×640 · 15.2 Mo · 01:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video18.mp4" data-titre="video18.mp4" tabindex="0">
+      <img src="thumbs/video18.jpg" alt="video18.mp4" loading="lazy">
+      <figcaption>
+        <strong>video18.mp4</strong>
+        <span>960×640 · 12.6 Mo · 01:04</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video19.mp4" data-titre="video19.mp4" tabindex="0">
+      <img src="thumbs/video19.jpg" alt="video19.mp4" loading="lazy">
+      <figcaption>
+        <strong>video19.mp4</strong>
+        <span>960×640 · 10.8 Mo · 00:56</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video20.mp4" data-titre="video20.mp4" tabindex="0">
+      <img src="thumbs/video20.jpg" alt="video20.mp4" loading="lazy">
+      <figcaption>
+        <strong>video20.mp4</strong>
+        <span>960×640 · 13.6 Mo · 01:09</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video21.mp4" data-titre="video21.mp4" tabindex="0">
+      <img src="thumbs/video21.jpg" alt="video21.mp4" loading="lazy">
+      <figcaption>
+        <strong>video21.mp4</strong>
+        <span>960×640 · 13.8 Mo · 01:11</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video22.mp4" data-titre="video22.mp4" tabindex="0">
+      <img src="thumbs/video22.jpg" alt="video22.mp4" loading="lazy">
+      <figcaption>
+        <strong>video22.mp4</strong>
+        <span>960×640 · 8.3 Mo · 00:42</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video23.mp4" data-titre="video23.mp4" tabindex="0">
+      <img src="thumbs/video23.jpg" alt="video23.mp4" loading="lazy">
+      <figcaption>
+        <strong>video23.mp4</strong>
+        <span>960×640 · 14.9 Mo · 01:16</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video24.mp4" data-titre="video24.mp4" tabindex="0">
+      <img src="thumbs/video24.jpg" alt="video24.mp4" loading="lazy">
+      <figcaption>
+        <strong>video24.mp4</strong>
+        <span>960×640 · 13.7 Mo · 01:10</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video25.mp4" data-titre="video25.mp4" tabindex="0">
+      <img src="thumbs/video25.jpg" alt="video25.mp4" loading="lazy">
+      <figcaption>
+        <strong>video25.mp4</strong>
+        <span>960×640 · 20.8 Mo · 01:47</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video26.mp4" data-titre="video26.mp4" tabindex="0">
+      <img src="thumbs/video26.jpg" alt="video26.mp4" loading="lazy">
+      <figcaption>
+        <strong>video26.mp4</strong>
+        <span>960×640 · 14.3 Mo · 01:13</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video27.mp4" data-titre="video27.mp4" tabindex="0">
+      <img src="thumbs/video27.jpg" alt="video27.mp4" loading="lazy">
+      <figcaption>
+        <strong>video27.mp4</strong>
+        <span>960×640 · 13.4 Mo · 01:08</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video28.mp4" data-titre="video28.mp4" tabindex="0">
+      <img src="thumbs/video28.jpg" alt="video28.mp4" loading="lazy">
+      <figcaption>
+        <strong>video28.mp4</strong>
+        <span>960×640 · 25.4 Mo · 02:12</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video29.mp4" data-titre="video29.mp4" tabindex="0">
+      <img src="thumbs/video29.jpg" alt="video29.mp4" loading="lazy">
+      <figcaption>
+        <strong>video29.mp4</strong>
+        <span>960×640 · 15.5 Mo · 01:19</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video30.mp4" data-titre="video30.mp4" tabindex="0">
+      <img src="thumbs/video30.jpg" alt="video30.mp4" loading="lazy">
+      <figcaption>
+        <strong>video30.mp4</strong>
+        <span>960×640 · 13.9 Mo · 01:11</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video31.mp4" data-titre="video31.mp4" tabindex="0">
+      <img src="thumbs/video31.jpg" alt="video31.mp4" loading="lazy">
+      <figcaption>
+        <strong>video31.mp4</strong>
+        <span>960×640 · 7 Mo · 00:35</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video32.mp4" data-titre="video32.mp4" tabindex="0">
+      <img src="thumbs/video32.jpg" alt="video32.mp4" loading="lazy">
+      <figcaption>
+        <strong>video32.mp4</strong>
+        <span>960×640 · 13.2 Mo · 01:07</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video33.mp4" data-titre="video33.mp4" tabindex="0">
+      <img src="thumbs/video33.jpg" alt="video33.mp4" loading="lazy">
+      <figcaption>
+        <strong>video33.mp4</strong>
+        <span>960×640 · 13.4 Mo · 01:08</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video34.mp4" data-titre="video34.mp4" tabindex="0">
+      <img src="thumbs/video34.jpg" alt="video34.mp4" loading="lazy">
+      <figcaption>
+        <strong>video34.mp4</strong>
+        <span>960×640 · 6.4 Mo · 00:33</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video35.mp4" data-titre="video35.mp4" tabindex="0">
+      <img src="thumbs/video35.jpg" alt="video35.mp4" loading="lazy">
+      <figcaption>
+        <strong>video35.mp4</strong>
+        <span>960×640 · 14.5 Mo · 01:14</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video36.mp4" data-titre="video36.mp4" tabindex="0">
+      <img src="thumbs/video36.jpg" alt="video36.mp4" loading="lazy">
+      <figcaption>
+        <strong>video36.mp4</strong>
+        <span>960×640 · 12.7 Mo · 01:05</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video37.mp4" data-titre="video37.mp4" tabindex="0">
+      <img src="thumbs/video37.jpg" alt="video37.mp4" loading="lazy">
+      <figcaption>
+        <strong>video37.mp4</strong>
+        <span>960×640 · 11.9 Mo · 01:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video38.mp4" data-titre="video38.mp4" tabindex="0">
+      <img src="thumbs/video38.jpg" alt="video38.mp4" loading="lazy">
+      <figcaption>
+        <strong>video38.mp4</strong>
+        <span>960×640 · 13.4 Mo · 01:08</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video39.mp4" data-titre="video39.mp4" tabindex="0">
+      <img src="thumbs/video39.jpg" alt="video39.mp4" loading="lazy">
+      <figcaption>
+        <strong>video39.mp4</strong>
+        <span>960×640 · 16.2 Mo · 01:23</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video40.mp4" data-titre="video40.mp4" tabindex="0">
+      <img src="thumbs/video40.jpg" alt="video40.mp4" loading="lazy">
+      <figcaption>
+        <strong>video40.mp4</strong>
+        <span>960×640 · 40.1 Mo · 03:26</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video41.mp4" data-titre="video41.mp4" tabindex="0">
+      <img src="thumbs/video41.jpg" alt="video41.mp4" loading="lazy">
+      <figcaption>
+        <strong>video41.mp4</strong>
+        <span>960×640 · 13.4 Mo · 01:08</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video42.mp4" data-titre="video42.mp4" tabindex="0">
+      <img src="thumbs/video42.jpg" alt="video42.mp4" loading="lazy">
+      <figcaption>
+        <strong>video42.mp4</strong>
+        <span>960×640 · 12.5 Mo · 01:04</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video43.mp4" data-titre="video43.mp4" tabindex="0">
+      <img src="thumbs/video43.jpg" alt="video43.mp4" loading="lazy">
+      <figcaption>
+        <strong>video43.mp4</strong>
+        <span>960×640 · 30.6 Mo · 02:39</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video44.mp4" data-titre="video44.mp4" tabindex="0">
+      <img src="thumbs/video44.jpg" alt="video44.mp4" loading="lazy">
+      <figcaption>
+        <strong>video44.mp4</strong>
+        <span>960×640 · 12.6 Mo · 01:04</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video45.mp4" data-titre="video45.mp4" tabindex="0">
+      <img src="thumbs/video45.jpg" alt="video45.mp4" loading="lazy">
+      <figcaption>
+        <strong>video45.mp4</strong>
+        <span>960×640 · 8 Mo · 00:40</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video46.mp4" data-titre="video46.mp4" tabindex="0">
+      <img src="thumbs/video46.jpg" alt="video46.mp4" loading="lazy">
+      <figcaption>
+        <strong>video46.mp4</strong>
+        <span>960×640 · 15.6 Mo · 01:23</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video47.mp4" data-titre="video47.mp4" tabindex="0">
+      <img src="thumbs/video47.jpg" alt="video47.mp4" loading="lazy">
+      <figcaption>
+        <strong>video47.mp4</strong>
+        <span>960×640 · 12.9 Mo · 01:06</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video48.mp4" data-titre="video48.mp4" tabindex="0">
+      <img src="thumbs/video48.jpg" alt="video48.mp4" loading="lazy">
+      <figcaption>
+        <strong>video48.mp4</strong>
+        <span>960×640 · 19.3 Mo · 01:38</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video49.mp4" data-titre="video49.mp4" tabindex="0">
+      <img src="thumbs/video49.jpg" alt="video49.mp4" loading="lazy">
+      <figcaption>
+        <strong>video49.mp4</strong>
+        <span>960×640 · 25.1 Mo · 02:12</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video50.mp4" data-titre="video50.mp4" tabindex="0">
+      <img src="thumbs/video50.jpg" alt="video50.mp4" loading="lazy">
+      <figcaption>
+        <strong>video50.mp4</strong>
+        <span>960×640 · 14.8 Mo · 01:15</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video51.mp4" data-titre="video51.mp4" tabindex="0">
+      <img src="thumbs/video51.jpg" alt="video51.mp4" loading="lazy">
+      <figcaption>
+        <strong>video51.mp4</strong>
+        <span>960×640 · 15.7 Mo · 01:20</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video52.mp4" data-titre="video52.mp4" tabindex="0">
+      <img src="thumbs/video52.jpg" alt="video52.mp4" loading="lazy">
+      <figcaption>
+        <strong>video52.mp4</strong>
+        <span>960×640 · 23.7 Mo · 02:01</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video53.mp4" data-titre="video53.mp4" tabindex="0">
+      <img src="thumbs/video53.jpg" alt="video53.mp4" loading="lazy">
+      <figcaption>
+        <strong>video53.mp4</strong>
+        <span>960×640 · 12.4 Mo · 01:03</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video54.mp4" data-titre="video54.mp4" tabindex="0">
+      <img src="thumbs/video54.jpg" alt="video54.mp4" loading="lazy">
+      <figcaption>
+        <strong>video54.mp4</strong>
+        <span>960×640 · 14.5 Mo · 01:14</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video55.mp4" data-titre="video55.mp4" tabindex="0">
+      <img src="thumbs/video55.jpg" alt="video55.mp4" loading="lazy">
+      <figcaption>
+        <strong>video55.mp4</strong>
+        <span>960×640 · 33.4 Mo · 02:51</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video56.mp4" data-titre="video56.mp4" tabindex="0">
+      <img src="thumbs/video56.jpg" alt="video56.mp4" loading="lazy">
+      <figcaption>
+        <strong>video56.mp4</strong>
+        <span>960×640 · 13.9 Mo · 01:11</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video57.mp4" data-titre="video57.mp4" tabindex="0">
+      <img src="thumbs/video57.jpg" alt="video57.mp4" loading="lazy">
+      <figcaption>
+        <strong>video57.mp4</strong>
+        <span>960×640 · 20.3 Mo · 01:44</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video58.mp4" data-titre="video58.mp4" tabindex="0">
+      <img src="thumbs/video58.jpg" alt="video58.mp4" loading="lazy">
+      <figcaption>
+        <strong>video58.mp4</strong>
+        <span>960×640 · 22.1 Mo · 01:55</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video59.mp4" data-titre="video59.mp4" tabindex="0">
+      <img src="thumbs/video59.jpg" alt="video59.mp4" loading="lazy">
+      <figcaption>
+        <strong>video59.mp4</strong>
+        <span>960×640 · 14.5 Mo · 01:14</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video60.mp4" data-titre="video60.mp4" tabindex="0">
+      <img src="thumbs/video60.jpg" alt="video60.mp4" loading="lazy">
+      <figcaption>
+        <strong>video60.mp4</strong>
+        <span>960×640 · 12.8 Mo · 01:06</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video61.mp4" data-titre="video61.mp4" tabindex="0">
+      <img src="thumbs/video61.jpg" alt="video61.mp4" loading="lazy">
+      <figcaption>
+        <strong>video61.mp4</strong>
+        <span>960×640 · 31.9 Mo · 02:43</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video62.mp4" data-titre="video62.mp4" tabindex="0">
+      <img src="thumbs/video62.jpg" alt="video62.mp4" loading="lazy">
+      <figcaption>
+        <strong>video62.mp4</strong>
+        <span>960×640 · 13.8 Mo · 01:04</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video63.mp4" data-titre="video63.mp4" tabindex="0">
+      <img src="thumbs/video63.jpg" alt="video63.mp4" loading="lazy">
+      <figcaption>
+        <strong>video63.mp4</strong>
+        <span>960×640 · 12.8 Mo · 01:05</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video64.mp4" data-titre="video64.mp4" tabindex="0">
+      <img src="thumbs/video64.jpg" alt="video64.mp4" loading="lazy">
+      <figcaption>
+        <strong>video64.mp4</strong>
+        <span>960×640 · 28.5 Mo · 02:26</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video65.mp4" data-titre="video65.mp4" tabindex="0">
+      <img src="thumbs/video65.jpg" alt="video65.mp4" loading="lazy">
+      <figcaption>
+        <strong>video65.mp4</strong>
+        <span>960×640 · 18.1 Mo · 01:16</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video66.mp4" data-titre="video66.mp4" tabindex="0">
+      <img src="thumbs/video66.jpg" alt="video66.mp4" loading="lazy">
+      <figcaption>
+        <strong>video66.mp4</strong>
+        <span>960×640 · 16.3 Mo · 01:23</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video67.mp4" data-titre="video67.mp4" tabindex="0">
+      <img src="thumbs/video67.jpg" alt="video67.mp4" loading="lazy">
+      <figcaption>
+        <strong>video67.mp4</strong>
+        <span>960×640 · 26.1 Mo · 02:14</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video68.mp4" data-titre="video68.mp4" tabindex="0">
+      <img src="thumbs/video68.jpg" alt="video68.mp4" loading="lazy">
+      <figcaption>
+        <strong>video68.mp4</strong>
+        <span>960×640 · 27 Mo · 02:19</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video69.mp4" data-titre="video69.mp4" tabindex="0">
+      <img src="thumbs/video69.jpg" alt="video69.mp4" loading="lazy">
+      <figcaption>
+        <strong>video69.mp4</strong>
+        <span>960×640 · 23.5 Mo · 02:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video70.mp4" data-titre="video70.mp4" tabindex="0">
+      <img src="thumbs/video70.jpg" alt="video70.mp4" loading="lazy">
+      <figcaption>
+        <strong>video70.mp4</strong>
+        <span>960×640 · 37 Mo · 03:10</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video71.mp4" data-titre="video71.mp4" tabindex="0">
+      <img src="thumbs/video71.jpg" alt="video71.mp4" loading="lazy">
+      <figcaption>
+        <strong>video71.mp4</strong>
+        <span>960×640 · 46.9 Mo · 04:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video72.mp4" data-titre="video72.mp4" tabindex="0">
+      <img src="thumbs/video72.jpg" alt="video72.mp4" loading="lazy">
+      <figcaption>
+        <strong>video72.mp4</strong>
+        <span>960×640 · 11.9 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video73.mp4" data-titre="video73.mp4" tabindex="0">
+      <img src="thumbs/video73.jpg" alt="video73.mp4" loading="lazy">
+      <figcaption>
+        <strong>video73.mp4</strong>
+        <span>960×640 · 19.8 Mo · 01:41</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video74.mp4" data-titre="video74.mp4" tabindex="0">
+      <img src="thumbs/video74.jpg" alt="video74.mp4" loading="lazy">
+      <figcaption>
+        <strong>video74.mp4</strong>
+        <span>960×640 · 11.7 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video75.mp4" data-titre="video75.mp4" tabindex="0">
+      <img src="thumbs/video75.jpg" alt="video75.mp4" loading="lazy">
+      <figcaption>
+        <strong>video75.mp4</strong>
+        <span>960×640 · 38.6 Mo · 03:18</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video76.mp4" data-titre="video76.mp4" tabindex="0">
+      <img src="thumbs/video76.jpg" alt="video76.mp4" loading="lazy">
+      <figcaption>
+        <strong>video76.mp4</strong>
+        <span>960×640 · 11.7 Mo · 00:59</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video77.mp4" data-titre="video77.mp4" tabindex="0">
+      <img src="thumbs/video77.jpg" alt="video77.mp4" loading="lazy">
+      <figcaption>
+        <strong>video77.mp4</strong>
+        <span>960×640 · 26.3 Mo · 02:15</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video78.mp4" data-titre="video78.mp4" tabindex="0">
+      <img src="thumbs/video78.jpg" alt="video78.mp4" loading="lazy">
+      <figcaption>
+        <strong>video78.mp4</strong>
+        <span>960×640 · 11.8 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video79.mp4" data-titre="video79.mp4" tabindex="0">
+      <img src="thumbs/video79.jpg" alt="video79.mp4" loading="lazy">
+      <figcaption>
+        <strong>video79.mp4</strong>
+        <span>960×640 · 33.6 Mo · 02:52</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video80.mp4" data-titre="video80.mp4" tabindex="0">
+      <img src="thumbs/video80.jpg" alt="video80.mp4" loading="lazy">
+      <figcaption>
+        <strong>video80.mp4</strong>
+        <span>960×640 · 40.2 Mo · 03:26</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video81.mp4" data-titre="video81.mp4" tabindex="0">
+      <img src="thumbs/video81.jpg" alt="video81.mp4" loading="lazy">
+      <figcaption>
+        <strong>video81.mp4</strong>
+        <span>960×640 · 11.8 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video82.mp4" data-titre="video82.mp4" tabindex="0">
+      <img src="thumbs/video82.jpg" alt="video82.mp4" loading="lazy">
+      <figcaption>
+        <strong>video82.mp4</strong>
+        <span>960×640 · 24.4 Mo · 02:05</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video83.mp4" data-titre="video83.mp4" tabindex="0">
+      <img src="thumbs/video83.jpg" alt="video83.mp4" loading="lazy">
+      <figcaption>
+        <strong>video83.mp4</strong>
+        <span>960×640 · 18 Mo · 01:32</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video84.mp4" data-titre="video84.mp4" tabindex="0">
+      <img src="thumbs/video84.jpg" alt="video84.mp4" loading="lazy">
+      <figcaption>
+        <strong>video84.mp4</strong>
+        <span>960×640 · 30.6 Mo · 02:36</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video85.mp4" data-titre="video85.mp4" tabindex="0">
+      <img src="thumbs/video85.jpg" alt="video85.mp4" loading="lazy">
+      <figcaption>
+        <strong>video85.mp4</strong>
+        <span>960×640 · 18.5 Mo · 01:35</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video86.mp4" data-titre="video86.mp4" tabindex="0">
+      <img src="thumbs/video86.jpg" alt="video86.mp4" loading="lazy">
+      <figcaption>
+        <strong>video86.mp4</strong>
+        <span>960×640 · 44.6 Mo · 03:49</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video87.mp4" data-titre="video87.mp4" tabindex="0">
+      <img src="thumbs/video87.jpg" alt="video87.mp4" loading="lazy">
+      <figcaption>
+        <strong>video87.mp4</strong>
+        <span>960×640 · 62.5 Mo · 05:22</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video88.mp4" data-titre="video88.mp4" tabindex="0">
+      <img src="thumbs/video88.jpg" alt="video88.mp4" loading="lazy">
+      <figcaption>
+        <strong>video88.mp4</strong>
+        <span>960×640 · 23.9 Mo · 02:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video89.mp4" data-titre="video89.mp4" tabindex="0">
+      <img src="thumbs/video89.jpg" alt="video89.mp4" loading="lazy">
+      <figcaption>
+        <strong>video89.mp4</strong>
+        <span>960×640 · 14.9 Mo · 01:16</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video90.mp4" data-titre="video90.mp4" tabindex="0">
+      <img src="thumbs/video90.jpg" alt="video90.mp4" loading="lazy">
+      <figcaption>
+        <strong>video90.mp4</strong>
+        <span>960×640 · 11.7 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video91.mp4" data-titre="video91.mp4" tabindex="0">
+      <img src="thumbs/video91.jpg" alt="video91.mp4" loading="lazy">
+      <figcaption>
+        <strong>video91.mp4</strong>
+        <span>960×640 · 11.7 Mo · 00:59</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video92.mp4" data-titre="video92.mp4" tabindex="0">
+      <img src="thumbs/video92.jpg" alt="video92.mp4" loading="lazy">
+      <figcaption>
+        <strong>video92.mp4</strong>
+        <span>960×640 · 11.8 Mo · 01:00</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video93.mp4" data-titre="video93.mp4" tabindex="0">
+      <img src="thumbs/video93.jpg" alt="video93.mp4" loading="lazy">
+      <figcaption>
+        <strong>video93.mp4</strong>
+        <span>960×640 · 12.7 Mo · 01:04</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video94.mp4" data-titre="video94.mp4" tabindex="0">
+      <img src="thumbs/video94.jpg" alt="video94.mp4" loading="lazy">
+      <figcaption>
+        <strong>video94.mp4</strong>
+        <span>960×640 · 13.9 Mo · 01:11</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video95.mp4" data-titre="video95.mp4" tabindex="0">
+      <img src="thumbs/video95.jpg" alt="video95.mp4" loading="lazy">
+      <figcaption>
+        <strong>video95.mp4</strong>
+        <span>960×640 · 39 Mo · 03:20</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video96.mp4" data-titre="video96.mp4" tabindex="0">
+      <img src="thumbs/video96.jpg" alt="video96.mp4" loading="lazy">
+      <figcaption>
+        <strong>video96.mp4</strong>
+        <span>960×640 · 23.6 Mo · 01:24</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video97.mp4" data-titre="video97.mp4" tabindex="0">
+      <img src="thumbs/video97.jpg" alt="video97.mp4" loading="lazy">
+      <figcaption>
+        <strong>video97.mp4</strong>
+        <span>960×640 · 12.7 Mo · 01:05</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video98.mp4" data-titre="video98.mp4" tabindex="0">
+      <img src="thumbs/video98.jpg" alt="video98.mp4" loading="lazy">
+      <figcaption>
+        <strong>video98.mp4</strong>
+        <span>960×640 · 6.3 Mo · 02:48</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video99.mp4" data-titre="video99.mp4" tabindex="0">
+      <img src="thumbs/video99.jpg" alt="video99.mp4" loading="lazy">
+      <figcaption>
+        <strong>video99.mp4</strong>
+        <span>960×640 · 12.2 Mo · 01:02</span>
+      </figcaption>
+    </figure>
+    <figure class="carte" data-src="video100.mp4" data-titre="video100.mp4" tabindex="0">
+      <img src="thumbs/video100.jpg" alt="video100.mp4" loading="lazy">
+      <figcaption>
+        <strong>video100.mp4</strong>
+        <span>960×640 · 13.6 Mo · 01:09</span>
+      </figcaption>
+    </figure>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="lb-fermer" id="lb-fermer" aria-label="Fermer">✕</button>
+  <video id="lb-video" controls preload="metadata"></video>
+  <div class="lb-titre" id="lb-titre"></div>
+</div>
+
+<footer>
+  <p><a href="../index.html">← Retour à l'accueil</a> — Galerie vidéo locale</p>
+</footer>
+
+<script>
+(function(){
+  const root = document.documentElement;
+
+  const themeBtn = document.getElementById('btn-theme');
+  const themeSave = localStorage.getItem('theme');
+  if(themeSave) root.setAttribute('data-theme', themeSave);
+  function majTheme(){
+    themeBtn.textContent = root.getAttribute('data-theme') === 'clair' ? 'Mode sombre' : 'Mode clair';
+  }
+  majTheme();
+  themeBtn.addEventListener('click', ()=>{
+    const nxt = root.getAttribute('data-theme') === 'clair' ? 'sombre' : 'clair';
+    root.setAttribute('data-theme', nxt);
+    localStorage.setItem('theme', nxt);
+    majTheme();
+  });
+
+  const sel = document.getElementById('sel-police');
+  const polSave = localStorage.getItem('police');
+  if(polSave){ root.setAttribute('data-police', polSave); sel.value = polSave; }
+  sel.addEventListener('change', ()=>{
+    root.setAttribute('data-police', sel.value);
+    localStorage.setItem('police', sel.value);
+  });
+
+  document.getElementById('btn-musique').addEventListener('click', ()=>{
+    const existant = window.open('', 'lecteurMusique');
+    if(existant && !existant.closed && existant.location.href !== 'about:blank'){
+      existant.focus(); return;
+    }
+    window.open('../lecteur.html', 'lecteurMusique', 'popup,width=560,height=720,resizable=yes,scrollbars=yes');
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb');
+  const lbv = document.getElementById('lb-video');
+  const lbt = document.getElementById('lb-titre');
+  const lbf = document.getElementById('lb-fermer');
+
+  function ouvrir(src, titre){
+    lbv.src = src;
+    lbt.textContent = titre;
+    lb.classList.add('actif');
+    lb.setAttribute('aria-hidden','false');
+    lbv.play().catch(()=>{});
+  }
+  function fermer(){
+    lb.classList.remove('actif');
+    lb.setAttribute('aria-hidden','true');
+    lbv.pause();
+    lbv.removeAttribute('src');
+    lbv.load();
+  }
+  document.querySelectorAll('.carte').forEach(c=>{
+    c.addEventListener('click', ()=>ouvrir(c.dataset.src, c.dataset.titre));
+    c.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ouvrir(c.dataset.src, c.dataset.titre); }
+    });
+  });
+  lbf.addEventListener('click', fermer);
+  lb.addEventListener('click', e=>{ if(e.target === lb) fermer(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && lb.classList.contains('actif')) fermer(); });
+})();
+</script>
+</body>
+</html>

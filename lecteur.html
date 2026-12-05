@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Lecteur — Musique en continu</title>
+  <link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+  <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+  <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+  <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+  <style>
+:root {
+  --marine: #0b1f3a;
+  --marine-soft: #14315c;
+  --blanc: #f7f3ea;
+  --or: #c9a24a;
+  --or-clair: #e6c878;
+  --rouge: #8b1e2d;
+  --rouge-clair: #b73b4a;
+  --texte: #0b1f3a;
+  --fond: #f7f3ea;
+  --carte: #ffffff;
+  --ombre: rgba(11,31,58,0.18);
+  --bord: #c9a24a;
+  --calligraphique: "Lucida Calligraphy", "Apple Chancery", "Edwardian Script ITC", "Monotype Corsiva", cursive;
+  --serif: Georgia, "Times New Roman", "Garamond", serif;
+  --sans: "Segoe UI", Tahoma, Verdana, sans-serif;
+  --mono: "Courier New", "Consolas", monospace;
+  --fantaisie: "Papyrus", "Copperplate", "Trattatello", fantasy;
+  --police: var(--calligraphique);
+}
+html.theme-dark {
+  --marine: #e6c878;
+  --marine-soft: #f0d896;
+  --blanc: #0b1f3a;
+  --or: #e6c878;
+  --or-clair: #f4dca0;
+  --rouge: #d35462;
+  --texte: #f7f3ea;
+  --fond: #07142a;
+  --carte: #102542;
+  --ombre: rgba(0,0,0,0.55);
+  --bord: #c9a24a;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(201,162,74,0.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139,30,45,0.08), transparent 45%),
+    repeating-linear-gradient(45deg, transparent 0 24px, rgba(11,31,58,0.025) 24px 25px);
+}
+.badge-popup {
+  background: var(--rouge);
+  color: #fff;
+  padding: 4px 10px;
+  font-family: var(--serif);
+  font-size: 12px;
+  text-align: center;
+}
+.player-wrap { max-width: 480px; margin: 0 auto; padding: 18px; }
+.now {
+  font-family: var(--calligraphique);
+  font-size: 22px;
+  color: var(--marine);
+  border-bottom: 2px solid var(--or);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.ctrls {
+  display: flex; gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.ctrls button {
+  background: var(--marine);
+  color: var(--or);
+  border: 2px solid var(--or);
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--serif);
+}
+.ctrls button:hover { background: var(--or); color: var(--marine); }
+ul.playlist { list-style: none; padding: 0; margin: 0; }
+ul.playlist li {
+  padding: 8px 10px;
+  border-bottom: 1px dashed var(--or);
+  cursor: pointer;
+  font-family: var(--serif);
+  display: flex;
+  justify-content: space-between;
+}
+ul.playlist li:hover { background: rgba(201,162,74,.1); }
+ul.playlist li.active {
+  background: rgba(201,162,74,.2);
+  color: var(--rouge);
+  font-weight: bold;
+}
+ul.playlist li .sz {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: .7;
+}
+audio { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="badge-popup">Fenêtre dédiée — la lecture continue pendant la navigation du site.</div>
+  <div class="player-wrap">
+    <div class="now" id="now">— Aucun titre sélectionné —</div>
+    <audio id="audio" controls></audio>
+    <div class="ctrls">
+      <button onclick="prev()">⏮ Préc</button>
+      <button onclick="togglePlay()" id="pp">▶ Lecture</button>
+      <button onclick="next()">Suiv ⏭</button>
+      <button onclick="toggleLoop()" id="lp">↻ Boucle</button>
+    </div>
+    <ul class="playlist" id="pl"></ul>
+  </div>
+  <script>
+    const tracks = [
+      {"name": "Musique (1).mp3", "size": 757387},
+      {"name": "Musique (2).mp3", "size": 8839903},
+      {"name": "Musique (3).mp3", "size": 8071903},
+      {"name": "Musique (4).mp3", "size": 4505395},
+      {"name": "Musique (5).mp3", "size": 11284941},
+      {"name": "Musique (6).mp3", "size": 2293489},
+      {"name": "Musique (7).mp3", "size": 15317458}
+    ];
+    function fmt(n){ const u=['o','Ko','Mo','Go']; let i=0; while(n>=1024&&i<3){n/=1024;i++} return n.toFixed(2).replace('.',',')+' '+u[i]; }
+    const audio = document.getElementById('audio');
+    const pl = document.getElementById('pl');
+    const now = document.getElementById('now');
+    let idx = 0;
+    tracks.forEach((t,i)=>{
+      const li = document.createElement('li');
+      li.innerHTML = '<span>'+t.name+'</span><span class="sz">'+fmt(t.size)+'</span>';
+      li.onclick = ()=>load(i, true);
+      pl.appendChild(li);
+    });
+    function load(i, play){
+      idx = i;
+      audio.src = 'musique/' + tracks[i].name;
+      now.textContent = tracks[i].name;
+      [...pl.children].forEach((c,j)=>c.classList.toggle('active', j===i));
+      if (play) audio.play().catch(()=>{});
+      document.getElementById('pp').textContent = play ? '⏸ Pause' : '▶ Lecture';
+    }
+    function togglePlay(){
+      if (!audio.src) { load(0, true); return; }
+      if (audio.paused) { audio.play(); document.getElementById('pp').textContent='⏸ Pause'; }
+      else { audio.pause(); document.getElementById('pp').textContent='▶ Lecture'; }
+    }
+    function next(){ load((idx+1)%tracks.length, true); }
+    function prev(){ load((idx-1+tracks.length)%tracks.length, true); }
+    audio.addEventListener('ended', next);
+    let looping = false;
+    function toggleLoop(){ looping=!looping; audio.loop=looping; document.getElementById('lp').textContent = looping ? '↻ Boucle ✓' : '↻ Boucle'; }
+    load(0, false);
+  </script>
+</body>
+</html>
